@@ -7,11 +7,14 @@ from django.contrib.admin.models import ADDITION, LogEntry
 from django.contrib.auth.models import AnonymousUser, Group, User
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ObjectDoesNotExist, PermissionDenied
+from django.template import Context, Template
 from django.test import RequestFactory, override_settings
+from djgentelella.menu import get_menu_widget
+from djgentelella.models import MenuItem
 from rest_framework.authtoken.models import Token
 
 from auth_and_perms.api.filterset import OrganizationStructureRelationsFilter
-from auth_and_perms.djgentelellaimportorwidget import ImpostorWidget
+from auth_and_perms.menu_widgets import IMPOSTOR_MENU_WIDGET, ImpostorWidget
 from auth_and_perms.models import (
     AuthorizedApplication,
     GroupDescription,
@@ -205,6 +208,23 @@ class WidgetImpostorTest(EscenarioOrganizaciones):
         html = ImpostorWidget(self.contexto(True)).get_menu_item()
         self.assertIn('id="fsb_7"', html)
         self.assertIn("/perms/end_switch_user", html)
+
+    def test_el_widget_esta_declarado_ante_djgentelella(self):
+        self.assertIs(get_menu_widget(IMPOSTOR_MENU_WIDGET), ImpostorWidget)
+
+    def test_el_pie_de_la_barra_lateral_dibuja_el_boton(self):
+        MenuItem.objects.filter(url_name=IMPOSTOR_MENU_WIDGET).delete()
+        MenuItem.objects.create(
+            title="", url_name=IMPOSTOR_MENU_WIDGET, category="sidebarfooter",
+            is_widget=True, icon="fa fa-user-secret", only_icon=True,
+        )
+        request = RequestFactory().get("/")
+        request.user = User.objects.create_superuser("menu_impostor", "menu@example.com", "x")
+        request.impostor_info = object()
+        with self.assertNoLogs("djgentelella.menu", level="WARNING"):
+            html = Template("{% load gentelellamenu %}{% footer_sidebar_menu %}").render(Context({"request": request}))
+        self.assertIn("/perms/end_switch_user", html)
+        self.assertIn('class="fa fa-user-secret"', html)
 
 
 class FiltroDeRelacionesTest(EscenarioOrganizaciones):

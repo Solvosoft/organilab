@@ -19,6 +19,7 @@ categoría existe para obligar a decidir, no para esconder casos.
 import ast
 import inspect
 import re
+import sys
 import textwrap
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -201,11 +202,34 @@ def _source_of(callback):
     try:
         file = str(Path(file).relative_to(Path(settings.BASE_DIR).parent))
     except ValueError:
-        pass
+        file = _third_party_file(target, file)
     parts = Path(file).parts
     if "site-packages" in parts:
         file = str(Path(*parts[parts.index("site-packages"):]))
     return "%s:%s" % (file, line)
+
+
+def _third_party_file(target, file):
+    """Ruta de codigo de terceros como si viviera en site-packages.
+
+    Un paquete instalado en modo editable (`pip install -e`, como djgentelella
+    en desarrollo) vive fuera de site-packages; sin esto su ruta absoluta al repo
+    vecino acaba en el CSV y el guardian queda rojo solo por el modo de
+    instalacion. Se toma la ruta relativa a la carpeta que contiene el paquete
+    de primer nivel del modulo, que es lo que site-packages tendria.
+    """
+    if "site-packages" in Path(file).parts:
+        return file
+    top = (getattr(target, "__module__", "") or "").split(".")[0]
+    package = sys.modules.get(top)
+    package_file = getattr(package, "__file__", None)
+    if not package_file:
+        return file
+    try:
+        relative = Path(file).relative_to(Path(package_file).parent.parent)
+    except ValueError:
+        return file
+    return str(Path("site-packages") / relative)
 
 
 def _view_path(callback):

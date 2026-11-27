@@ -18,14 +18,14 @@ el resto se cubre con pruebas de cliente o unitarias.
 | `json` | 45 |
 | `descarga` | 21 |
 | `accion` | 29 |
-| `infra` | 715 |
-| **total** | **1901** |
+| `infra` | 757 |
+| **total** | **1943** |
 
 Páginas: 196, de las cuales **51 sin ninguna prueba**.
 
 ## Rutas por app
 
-Se omiten las categorías `api` e `infra` (1590 rutas de routers DRF y de
+Se omiten las categorías `api` e `infra` (1632 rutas de routers DRF y de
 la administración de Django): están en `inventario_urls.csv`.
 
 ### academic — 9 páginas, 0 sin prueba
