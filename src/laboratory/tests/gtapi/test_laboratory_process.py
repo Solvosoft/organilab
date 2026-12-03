@@ -1,8 +1,9 @@
 import json
 
-from django.test import tag
+from django.contrib.auth.models import Permission
 from django.urls import reverse
 
+from auth_and_perms.models import ProfilePermission, Rol
 from laboratory.models import LaboratoryProcess
 from laboratory.tests.gtapi.base import TestCaseBase
 
@@ -17,6 +18,20 @@ class LaboratoryProcessApiTest(TestCaseBase):
 
     def setUp(self):
         super().setUp()
+        # La API aplica sus `perms`; los roles de la fixture no traen estos.
+        rol = Rol.objects.create(name="Procesos de laboratorio")
+        rol.permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label="laboratory",
+                codename__in=["add_laboratoryprocess", "view_laboratoryprocess"],
+            )
+        )
+        ProfilePermission.objects.create(
+            profile=self.profile1,
+            content_type=self.lab_contenttype,
+            object_id=self.lab1_org1.pk,
+            organization=self.org1,
+        ).rol.add(rol)
         self.client.force_login(self.user1)
         self.org_pk = self.org1.pk
         self.lab_pk = self.lab1_org1.pk

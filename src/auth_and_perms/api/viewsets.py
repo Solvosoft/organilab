@@ -9,6 +9,7 @@ from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from django_filters.rest_framework import DjangoFilterBackend
 from djgentelella.objectmanagement import AuthAllPermBaseObjectManagement
+from djgentelella.permission_management import AllPermissionByAction
 from rest_framework import mixins, viewsets, status
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.decorators import action
@@ -570,6 +571,7 @@ class ExternalUserToOrganizationViewSet(
         AllPermissionOrganization(
             ["auth_and_perms.can_add_external_user_in_org"],
             lookup_keyword="organization",
+            url_kwarg="org_pk",
         ),
     ]
     serializer_class = ExternalUserSerializer
@@ -986,7 +988,7 @@ class ManageOrgLabsAPI(APIView):
 class UserListViewset(AuthAllPermBaseObjectManagement):
     perms = {"list": ["auth_and_perms.view_profile"]}
     authentication_classes = [SessionAuthentication]
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, AllPermissionByAction]
     serializer_class = ListUserSerializer
     queryset = User.objects.using(settings.READONLY_DATABASE).order_by("pk")
     pagination_class = LimitOffsetPagination

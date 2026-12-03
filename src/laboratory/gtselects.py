@@ -29,6 +29,7 @@ from auth_and_perms.api.serializers import (
     UserAccessOrgLabValidateSerializer,
 )
 from auth_and_perms.models import Rol, Profile
+from auth_and_perms.utils import get_roles_by_user, get_tree_organization_ids
 from laboratory.models import (
     Object,
     Catalog,
@@ -84,12 +85,30 @@ def check_user_on_organization(user, organization):
 class RolGModelLookup(BaseSelect2View):
     model = Rol
     fields = ["name"]
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        if self.request.user.is_superuser:
+            return super().get_queryset()
+        return get_roles_by_user(self.request.user).order_by(self.order_by)
 
 
 @register_lookups(prefix="object", basename="objectsearch")
 class ObjectGModelLookup(BaseSelect2View):
     model = Object
     fields = ["code", "name"]
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        user = self.request.user
+        if user.is_superuser:
+            return queryset
+        # Lo propio siempre; lo del resto de la institución, si es público.
+        return queryset.filter(
+            Q(organization__in=OrganizationStructure.os_manager.filter_user(user))
+            | Q(organization__in=get_tree_organization_ids(user), is_public=True)
+        )
 
 
 @register_lookups(prefix="objectorgsearch", basename="objectorgsearch")
@@ -1002,6 +1021,7 @@ class RiskUsersOrganizations(BaseSelect2View):
 class ImageSelect2Lookup(BaseSelectImg2View):
     model = Pictogram
     fields = ["name"]
+    permission_classes = [IsAuthenticated]
 
     def get_url(self, obj):
         return obj.pictogram.url

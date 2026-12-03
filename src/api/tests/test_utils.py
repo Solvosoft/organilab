@@ -1,9 +1,7 @@
 """Permisos por organización de ``api/utils.py``.
 
-``PermissionBase`` se prueba compuesto **delante** del permiso de djgentelella: es
-la composición que hace efectiva la verificación de organización. Las clases
-``AllPermissionOrganization*`` lo heredan detrás de ``AllPermission``, de modo que
-su ``has_permission`` nunca corre (ver el informe de cobertura).
+``PermissionBase`` se prueba compuesto delante de ``AllPermission``, que es también el
+orden de ``AllPermissionOrganization*`` (ver ``test_permisos_organizacion``).
 """
 
 from django.contrib.auth.models import User

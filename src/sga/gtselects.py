@@ -46,12 +46,14 @@ def get_user_laboratories_queryset(user, org_pk):
 @register_lookups(prefix="prudence", basename="prudencesearch")
 class PrudenceGModelLookup(BaseSelect2View):
     model = PrudenceAdvice
+    permission_classes = [IsAuthenticated]
     fields = ["code", "name"]
 
 
 @register_lookups(prefix="danger", basename="dangersearch")
 class DangerGModelLookup(BaseSelect2View):
     model = DangerIndication
+    permission_classes = [IsAuthenticated]
     fields = ["code", "description"]
 
 

@@ -4,7 +4,6 @@ from django.contrib.contenttypes.models import ContentType
 from django.db.models import Q, Case, When
 from django.http import Http404
 from djgentelella.groute import register_lookups
-from djgentelella.permission_management import AllPermission
 from djgentelella.views.select2autocomplete import BaseSelect2View, GPaginator
 from rest_framework import generics, status
 from rest_framework.authentication import SessionAuthentication
@@ -26,7 +25,7 @@ from auth_and_perms.organization_utils import (
     user_is_allowed_on_organization,
     organization_can_change_laboratory,
 )
-from auth_and_perms.utils import get_roles_by_user
+from auth_and_perms.utils import get_roles_by_user, get_tree_organization_ids
 from laboratory.forms import RelOrganizationPKIntForm
 from laboratory.models import (
     Laboratory,
@@ -261,10 +260,10 @@ class UserS2OrgManagement(generics.RetrieveAPIView, BaseSelect2View):
 
 
 @register_lookups(prefix="groupbase", basename="groupbase")
-class GroupS2(BaseSelect2View, AllPermission):
+class GroupS2(BaseSelect2View):
     model = Rol
     fields = ["pk", "name"]
-    perms = ["auth.change_group"]
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         user = self.request.user
@@ -282,10 +281,27 @@ class GroupS2(BaseSelect2View, AllPermission):
 
 
 @register_lookups(prefix="userbase", basename="userbase")
-class UserApi(BaseSelect2View, AllPermission):
+class UserApi(BaseSelect2View):
     model = User
     fields = ["username"]
-    perms = ["auth.change_user"]
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        user = self.request.user
+        if user.is_superuser:
+            return queryset
+        # Sin `org_pk` en la URL los roles de organización no cuentan, así que no se
+        # pide un permiso: se limita a los usuarios de la institución de quien pregunta.
+        orgs = get_tree_organization_ids(user)
+        return queryset.filter(
+            Q(pk=user.pk)
+            | Q(
+                pk__in=UserOrganization.objects.filter(
+                    organization__in=orgs, status=True
+                ).values("user")
+            )
+        )
 
 
 @register_lookups(prefix="relorgbase", basename="relorgbase")
@@ -299,6 +315,7 @@ class RelOrgBaseS2(generics.RetrieveAPIView, BaseSelect2View):
             perms=["laboratory.view_laboratory"],
             lookup_keyword="organization",
             as_param_method="GET",
+            url_kwarg="pk",
         ),
     ]
     pagination_class = GPaginatorMoreElements
@@ -359,6 +376,7 @@ class RelOrgFullS2(generics.RetrieveAPIView, BaseSelect2View):
             perms=["laboratory.view_laboratory"],
             lookup_keyword="organization",
             as_param_method="GET",
+            url_kwarg="pk",
         ),
     ]
     pagination_class = GPaginatorMoreElements
@@ -419,6 +437,7 @@ class LabOrgBaseS2(generics.RetrieveAPIView, BaseSelect2View):
             perms=["laboratory.view_laboratory"],
             lookup_keyword="organization",
             as_param_method="GET",
+            url_kwarg="pk",
         ),
     ]
     pagination_class = GPaginatorMoreElements

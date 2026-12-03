@@ -837,7 +837,7 @@ class InstrumentalFamilyManagementViewset(AuthAllPermBaseObjectManagement):
         "destroy": ["laboratory.delete_catalog", "laboratory.view_catalog"],
     }
 
-    permission_classes = (PermissionByLaboratoryInOrganization,)
+    permission_classes = (AllPermissionByAction, PermissionByLaboratoryInOrganization)
 
     queryset = Catalog.objects.filter(key="instrumental_family")
     pagination_class = LimitOffsetPagination
@@ -931,13 +931,14 @@ class EquipmentTypeManagementViewset(AuthAllPermBaseObjectManagement):
         "update": serializers.EquipmentTypeSerializer,
     }
     perms = {
-        "list": ["laboratory.view_equipmenttype"],
+        # La página que lista los tipos de equipo pide view_object.
+        "list": ["laboratory.view_object"],
         "create": ["laboratory.add_equipmenttype"],
         "update": ["laboratory.change_equipmenttype"],
         "destroy": ["laboratory.delete_equipmenttype"],
     }
 
-    permission_classes = (PermissionByLaboratoryInOrganization,)
+    permission_classes = (AllPermissionByAction, PermissionByLaboratoryInOrganization)
 
     queryset = EquipmentType.objects.all()
     pagination_class = LimitOffsetPagination
@@ -1086,7 +1087,7 @@ class ReactiveManagementViewset(AuthAllPermBaseObjectManagement):
         "get_reactive_limits": ["laboratory.view_object"],
     }
 
-    permission_classes = (PermissionByLaboratoryInOrganization,)
+    permission_classes = (AllPermissionByAction, PermissionByLaboratoryInOrganization)
 
     queryset = Object.objects.filter(type=Object.REACTIVE)
     pagination_class = LimitOffsetPagination
@@ -1391,7 +1392,7 @@ class LaboratoryProcessViewset(AuthAllPermBaseObjectManagement):
         "destroy": ["laboratory.delete_laboratoryprocess"],
     }
 
-    permission_classes = (PermissionByLaboratoryInOrganization,)
+    permission_classes = (AllPermissionByAction, PermissionByLaboratoryInOrganization)
 
     queryset = LaboratoryProcess.objects.all()
     pagination_class = LimitOffsetPagination
@@ -1441,7 +1442,7 @@ class ShelfObjectHcodeViewset(AuthAllPermBaseObjectManagement):
         "update": ["laboratory.change_shelfobject"],
     }
 
-    permission_classes = (PermissionByLaboratoryInOrganization,)
+    permission_classes = (AllPermissionByAction, PermissionByLaboratoryInOrganization)
 
     # Exists en vez de JOIN + DISTINCT: el DISTINCT comparaba todas las
     # columnas de ShelfObject (texto y JSON incluidos) en cada consulta.
@@ -1853,7 +1854,7 @@ class ShelObjectReactiveViewset(AuthAllPermBaseObjectManagement):
         "increase": ["laboratory.change_shelfobject"],
         "decrease": ["laboratory.change_shelfobject"],
     }
-    permission_classes = (PermissionByLaboratoryInOrganization,)
+    permission_classes = (AllPermissionByAction, PermissionByLaboratoryInOrganization)
     queryset = ShelfObject.objects.filter(object__type=Object.REACTIVE)
     pagination_class = LimitOffsetPagination
     filter_backends = (DjangoFilterBackend, SearchFilter, OrderingFilter)

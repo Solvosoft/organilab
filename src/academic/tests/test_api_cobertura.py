@@ -131,9 +131,9 @@ class TablasConOrganizacionInvalidaTest(TestCase):
         self.assertIn("organization", response.json())
 
     def test_select_de_plantillas_sin_organizacion(self):
+        # Sin organización no hay a qué pertenecer: lo niega el permiso.
         response = self.client.get(reverse("custom_procedure_template-list"))
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertIn("organization", response.json()["errors"])
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
 
 class BusquedaEnTablasTest(TestCase):

@@ -5,6 +5,7 @@ from django.db.models.functions import Concat
 from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
 from djgentelella.objectmanagement import AuthAllPermBaseObjectManagement
+from djgentelella.permission_management import AllPermissionByAction
 from rest_framework import viewsets, mixins
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.filters import SearchFilter, OrderingFilter
@@ -278,7 +279,7 @@ class RegencyViewSet(AuthAllPermBaseObjectManagement):
         "list": ["laboratory.do_report"],
     }
 
-    permission_classes = (PermissionByOrganization,)
+    permission_classes = (AllPermissionByAction, PermissionByOrganization)
 
     queryset = RegencyReportBuilder.objects.all()
     pagination_class = LimitOffsetPagination

@@ -4,6 +4,7 @@ from django.conf import settings
 from django.contrib.admin.models import LogEntry
 from django.contrib.auth.models import User
 from django.core.mail import send_mail
+from django.db.models import Q
 from django.template.loader import render_to_string
 from django.utils.translation import gettext as _
 from rest_framework import permissions
@@ -19,6 +20,21 @@ def get_roles_by_user(user):
         "pk", flat=True
     )
     return Rol.objects.filter(organizationstructure__in=orgs).distinct()
+
+
+def get_tree_organization_ids(user):
+    """Organizaciones de las instituciones (árboles completos) del usuario."""
+    orgs = OrganizationStructure.objects.filter(
+        Q(userorganization__user=user)
+        | Q(profile_permissions__profile__user=user)
+    ).distinct()
+    roots = {org.root for org in orgs}
+    # Cada raíz se añade aparte: con un `parent` que apunta a sí misma,
+    # `descendants` devuelve vacío.
+    ids = {root.pk for root in roots}
+    for root in roots:
+        ids.update(root.descendants(include_self=True).values_list("pk", flat=True))
+    return ids
 
 
 # Fixme: move to relevant place

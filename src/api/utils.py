@@ -11,38 +11,55 @@ logger = logging.getLogger("organilab")
 
 
 class PermissionBase:
-    def has_permission(self, request, view):
-        organization = None
-        if request.data and self.lookup_keyword in request.data:
-            organization = request.data.get(self.lookup_keyword)
-        if self.lookup_keyword in request.headers:
-            organization = request.headers.get(self.lookup_keyword)
-        if self.lookup_keyword in view.kwargs:
-            organization = view.kwargs.get(self.lookup_keyword)
+    """Exige pertenecer a la organización de la petición.
+
+    Va **delante** del permiso de djgentelella: ``BasePermission.has_permission`` no
+    llama a ``super()``, así que detrás no se ejecutaría nunca.
+
+    La organización sale de la URL (``url_kwarg``, por defecto ``lookup_keyword``) y, si
+    no está ahí, de ``as_param_method`` cuando se indica; si no, del cuerpo y por último
+    de la cabecera, para que esta no pueda contradecir lo que usa la vista.
+    """
+
+    lookup_keyword = "org_pk"
+    as_param_method = None
+    url_kwarg = None
+
+    def get_organization_pk(self, request, view):
+        url_kwarg = self.url_kwarg or self.lookup_keyword
+        if url_kwarg in view.kwargs:
+            return view.kwargs[url_kwarg]
         if self.as_param_method is not None:
-            organization = getattr(request, self.as_param_method.upper()).get(
+            return getattr(request, self.as_param_method.upper()).get(
                 self.lookup_keyword
             )
+        if hasattr(request.data, "get") and self.lookup_keyword in request.data:
+            return request.data.get(self.lookup_keyword)
+        return request.headers.get(self.lookup_keyword)
 
-        if organization is not None:
-            try:
-                organization = get_object_or_404(
-                    OrganizationStructure.objects.using(settings.READONLY_DATABASE),
-                    pk=organization,
-                )
-                user_is_allowed_on_organization(request.user, organization)
-            except Exception as e:
-                logger.warning("User not allowed to organization", exc_info=e)
-                return False
-        else:
+    def has_permission(self, request, view):
+        organization = self.get_organization_pk(request, view)
+        if organization is None:
+            return False
+        try:
+            organization = get_object_or_404(
+                OrganizationStructure.objects.using(settings.READONLY_DATABASE),
+                pk=organization,
+            )
+            user_is_allowed_on_organization(request.user, organization)
+        except Exception as e:
+            logger.warning("User not allowed to organization", exc_info=e)
             return False
         return super().has_permission(request, view)
 
 
-class AllPermissionOrganization(AllPermission, PermissionBase):
-    def __init__(self, perms, lookup_keyword="org_pk", as_param_method=None):
+class AllPermissionOrganization(PermissionBase, AllPermission):
+    def __init__(
+        self, perms, lookup_keyword="org_pk", as_param_method=None, url_kwarg=None
+    ):
         self.lookup_keyword = lookup_keyword
         self.as_param_method = as_param_method
+        self.url_kwarg = url_kwarg
 
         super().__init__(perms)
 
@@ -50,7 +67,7 @@ class AllPermissionOrganization(AllPermission, PermissionBase):
         return self
 
 
-class AllPermissionOrganizationByAction(AllPermissionByAction, PermissionBase):
+class AllPermissionOrganizationByAction(PermissionBase, AllPermissionByAction):
 
     def __init__(self, lookup_keyword="org_pk"):
         self.lookup_keyword = lookup_keyword
