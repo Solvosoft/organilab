@@ -54,6 +54,7 @@ const trash_config = {
     actions: trash_actions,
     datatable_inits: trash_datatable_inits,
     add_filter: false,
+    delete_display_html: true,
     delete_display: data => {
         return `${trash_escape(data['object_repr'])} <br> ${gettext('Model')}: ${trash_escape(data['model_name'])} <br> <span class="text-danger">${gettext("This action will permanently delete the register, as well as all related data.")}</span>`;
     },

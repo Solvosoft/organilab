@@ -100,6 +100,7 @@ const objconfig = {
     datatable_inits: datatable_inits,
     add_filter: true,
     relation_render: {'field_autocomplete': 'text'},
+    delete_display_html: true,
     delete_display: data => `${gettext("Are you sure you want to delete this Danger substance category? <br> This action will delete all data related.")}`,
 
     create: "btn-success",

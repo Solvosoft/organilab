@@ -88,6 +88,7 @@ const objconfig = {
     modal_ids: modalids,
     actions: actions,
     datatable_inits: datatable_inits,
+    delete_display_html: true,
     delete_display: function (data) {
         let lab = data.laboratory || gettext("Anonymous");
         return iper_escape(lab + " v" + data.version + " (" + data.assessment_date + ")");

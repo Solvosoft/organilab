@@ -41,6 +41,7 @@ const reqobj_crud = ObjectCRUD("reqobj_crud", {
         create: "btn-success create-reqobj-btn",
         clear_filters: "btn-outline-secondary",
     },
+    delete_display_html: true,
     delete_display: data => step_inline_escape(data.object),
     urls: reqobj_urls,
 });
@@ -76,6 +77,7 @@ const obs_crud = ObjectCRUD("obs_crud", {
         create: "btn-success create-obs-btn",
         clear_filters: "btn-outline-secondary",
     },
+    delete_display_html: true,
     delete_display: data => step_inline_escape(data.description),
     urls: obs_urls,
 });
