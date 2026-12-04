@@ -184,7 +184,9 @@ def _source_of(callback):
       cambia con el entorno (`.venv/lib/...` en local, el toolcache de Python en
       GitHub Actions), de modo que se recorta a partir de `site-packages/`. Sin
       ese recorte el guardian del CSV es rojo permanente en CI aunque nadie haya
-      tocado ninguna ruta.
+      tocado ninguna ruta. Tampoco se guarda la linea: cambia con cada version
+      del paquete (Django 6.0 frente a 6.2, un parche de DRF) sin que cambie
+      ninguna ruta de organilab.
     """
     target = (
         getattr(callback, "view_class", None)
@@ -204,7 +206,7 @@ def _source_of(callback):
         file = _third_party_file(target, file)
     parts = Path(file).parts
     if "site-packages" in parts:
-        file = str(Path(*parts[parts.index("site-packages"):]))
+        return str(Path(*parts[parts.index("site-packages"):]))
     return "%s:%s" % (file, line)
 
 
