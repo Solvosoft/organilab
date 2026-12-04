@@ -6,7 +6,7 @@ djgentelella[firmador]>=0.9.0
 # directamente (vistas @ajax/AJAXMixin de laboratory) hasta modernizar esas pantallas.
 # Los JS del plugin están vendorizados en src/presentation/static/django_ajax/js/.
 djangoajax==3.3
-django===6.0
+django==6.0.11
 django-excel==0.0.13
 djangorestframework==3.16.1
 openpyxl==3.1.5
