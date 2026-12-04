@@ -1,5 +1,4 @@
 namespace,nombre,patrón,vista,archivo:línea,categoría,plantilla,kwargs,selenium,pruebas
-,add_user_reservation,/reservation/create,djreservation.views.CreateReservation,site-packages/djreservation/views.py:36,infra,,,0,1
 ,ambiental_buildings-list,/gtapis/^ambiental_buildings/$,ambiental.gtselects.AmbientalBuildings,src/ambiental/gtselects.py:71,api,,,0,1
 ,ambiental_laboratories-list,/gtapis/^ambiental_laboratories/$,ambiental.gtselects.AmbientalLaboratories,src/ambiental/gtselects.py:82,api,,,0,0
 ,ambiental_points-list,/gtapis/^ambiental_points/$,ambiental.gtselects.AmbientalMeasurementPoints,src/ambiental/gtselects.py:99,api,,,0,1
@@ -52,7 +51,6 @@ namespace,nombre,patrón,vista,archivo:línea,categoría,plantilla,kwargs,seleni
 ,dangerindicationchart-detail,/gtapis/^dangerIndication/(?P<pk>[^/.]+)/$,risk_management.gtcharts.LaboratoryDangerIndicationChart,src/risk_management/gtcharts.py:194,api,,pk,0,0
 ,dangerindicationchart-list,/gtapis/^dangerIndication/$,risk_management.gtcharts.LaboratoryDangerIndicationChart,src/risk_management/gtcharts.py:194,api,,,0,0
 ,dangersearch-list,/gtapis/^danger/$,sga.gtselects.DangerGModelLookup,src/sga/gtselects.py:53,api,,,0,0
-,delete_product_reservation,/reservation/delete_product_reservation/<int:pk>/,djreservation.views.deleteProduct,site-packages/djreservation/views.py:253,infra,,pk,0,0
 ,djgentelella-js-catalog,/djsi18n/,django.views.i18n.JavaScriptCatalog,site-packages/django/views/i18n.py:98,infra,,,0,0
 ,download_all_regulations,/regulations/download/all,msds.views.download_all_regulations,src/msds/views.py:209,descarga,,,0,1
 ,equipmentcontrolmeanschart-detail,/gtapis/^equipment_control_means/(?P<pk>[^/.]+)/$,laboratory.equipment.charts.ControlMeansChart,src/laboratory/equipment/charts.py:109,api,,pk,0,1
@@ -64,7 +62,6 @@ namespace,nombre,patrón,vista,archivo:línea,categoría,plantilla,kwargs,seleni
 ,eslochart-detail,/gtapis/^eslo/(?P<pk>[^/.]+)/$,risk_management.gtcharts.EstablishmentLogsClassChart,src/risk_management/gtcharts.py:809,api,,pk,0,1
 ,eslochart-list,/gtapis/^eslo/$,risk_management.gtcharts.EstablishmentLogsClassChart,src/risk_management/gtcharts.py:809,api,,,0,0
 ,feedback,/index/feedback,presentation.views.FeedbackView,src/presentation/views.py:216,pagina,feedback/feedbackentry_form.html,,0,1
-,finish_reservation,/reservation/finish,djreservation.views.finish_reservation,site-packages/djreservation/views.py:72,infra,,,0,0
 ,flag_icon,"/^flags/(?P<code>[a-z]{2,5}(?:-[a-z]{2,3})?)\.svg$",djgentelella.views.flags.FlagIconView,site-packages/djgentelella/views/flags.py:57,infra,,code,0,0
 ,flag_sprite,/flags/sprite.svg,djgentelella.views.flags.FlagSpriteView,site-packages/djgentelella/views/flags.py:122,infra,,,0,0
 ,furniture-list,/gtapis/^furniture/$,report.gtselects.FurnitureLookup,src/report/gtselects.py:103,api,,,0,1
@@ -175,7 +172,6 @@ namespace,nombre,patrón,vista,archivo:línea,categoría,plantilla,kwargs,seleni
 ,relorgbase-list,/gtapis/^relorgbase/$,auth_and_perms.gtselects.RelOrgBaseS2,src/auth_and_perms/gtselects.py:307,api,,,0,1
 ,relorgfullbase-detail,/gtapis/^relorgfullbase/(?P<pk>[^/.]+)/$,auth_and_perms.gtselects.RelOrgFullS2,src/auth_and_perms/gtselects.py:366,api,,pk,0,1
 ,relorgfullbase-list,/gtapis/^relorgfullbase/$,auth_and_perms.gtselects.RelOrgFullS2,src/auth_and_perms/gtselects.py:366,api,,,0,1
-,reservation_list,/reservation/list,djreservation.views.ReservationList,site-packages/djreservation/views.py:25,infra,,,0,0
 ,risk_building-list,/gtapis/^risk_building/$,laboratory.gtselects.BuildinglLookup,src/laboratory/gtselects.py:874,api,,,0,1
 ,risk_buildings-list,/gtapis/^risk_buildings/$,risk_management.gtselects.RiskBuildings,src/risk_management/gtselects.py:58,api,,,0,1
 ,risk_laboratories-list,/gtapis/^risk_laboratories/$,risk_management.gtselects.RiskLaboraratory,src/risk_management/gtselects.py:16,api,,,0,0
@@ -269,7 +265,7 @@ admin,admin_logentry_change,/admin/admin/logentry/<path:object_id>/change/,djang
 admin,admin_logentry_changelist,/admin/admin/logentry/,django.contrib.admin.options.ModelAdmin.changelist_view,site-packages/django/contrib/admin/options.py:2012,infra,,,0,1
 admin,admin_logentry_delete,/admin/admin/logentry/<path:object_id>/delete/,django.contrib.admin.options.ModelAdmin.delete_view,site-packages/django/contrib/admin/options.py:2201,infra,,object_id,0,0
 admin,admin_logentry_history,/admin/admin/logentry/<path:object_id>/history/,django.contrib.admin.options.ModelAdmin.history_view,site-packages/django/contrib/admin/options.py:2274,infra,,object_id,0,0
-admin,app_list,/admin/^(?P<app_label>auth|sites|djgentelella|auth_and_perms|presentation|laboratory|academic|djreservation|authtoken|msds|sga|async_notification|django_celery_results|risk_management|reservations_management|django_celery_beat|otp_totp|report|pending_tasks|admin)/$,django.contrib.admin.sites.AdminSite.app_index,site-packages/django/contrib/admin/sites.py:578,infra,,app_label,0,0
+admin,app_list,/admin/^(?P<app_label>auth|sites|djgentelella|auth_and_perms|presentation|laboratory|academic|authtoken|msds|sga|async_notification|django_celery_results|risk_management|reservations_management|django_celery_beat|otp_totp|report|pending_tasks|admin)/$,django.contrib.admin.sites.AdminSite.app_index,site-packages/django/contrib/admin/sites.py:578,infra,,app_label,0,0
 admin,async_notification_attachedfile_add,/admin/async_notification/attachedfile/add/,django.contrib.admin.options.ModelAdmin.add_view,site-packages/django/contrib/admin/options.py:1983,infra,,,0,0
 admin,async_notification_attachedfile_change,/admin/async_notification/attachedfile/<path:object_id>/change/,django.contrib.admin.options.ModelAdmin.change_view,site-packages/django/contrib/admin/options.py:1986,infra,,object_id,0,0
 admin,async_notification_attachedfile_changelist,/admin/async_notification/attachedfile/,django.contrib.admin.options.ModelAdmin.changelist_view,site-packages/django/contrib/admin/options.py:2012,infra,,,0,0
@@ -458,11 +454,6 @@ admin,djgentelella_usersignatureconfig_change,/admin/djgentelella/usersignaturec
 admin,djgentelella_usersignatureconfig_changelist,/admin/djgentelella/usersignatureconfig/,django.contrib.admin.options.ModelAdmin.changelist_view,site-packages/django/contrib/admin/options.py:2012,infra,,,0,0
 admin,djgentelella_usersignatureconfig_delete,/admin/djgentelella/usersignatureconfig/<path:object_id>/delete/,django.contrib.admin.options.ModelAdmin.delete_view,site-packages/django/contrib/admin/options.py:2201,infra,,object_id,0,0
 admin,djgentelella_usersignatureconfig_history,/admin/djgentelella/usersignatureconfig/<path:object_id>/history/,django.contrib.admin.options.ModelAdmin.history_view,site-packages/django/contrib/admin/options.py:2274,infra,,object_id,0,0
-admin,djreservation_reservation_add,/admin/djreservation/reservation/add/,django.contrib.admin.options.ModelAdmin.add_view,site-packages/django/contrib/admin/options.py:1983,infra,,,0,0
-admin,djreservation_reservation_change,/admin/djreservation/reservation/<path:object_id>/change/,django.contrib.admin.options.ModelAdmin.change_view,site-packages/django/contrib/admin/options.py:1986,infra,,object_id,0,0
-admin,djreservation_reservation_changelist,/admin/djreservation/reservation/,django.contrib.admin.options.ModelAdmin.changelist_view,site-packages/django/contrib/admin/options.py:2012,infra,,,0,0
-admin,djreservation_reservation_delete,/admin/djreservation/reservation/<path:object_id>/delete/,django.contrib.admin.options.ModelAdmin.delete_view,site-packages/django/contrib/admin/options.py:2201,infra,,object_id,0,0
-admin,djreservation_reservation_history,/admin/djreservation/reservation/<path:object_id>/history/,django.contrib.admin.options.ModelAdmin.history_view,site-packages/django/contrib/admin/options.py:2274,infra,,object_id,0,0
 admin,index,/admin/,django.contrib.admin.sites.AdminSite.index,site-packages/django/contrib/admin/sites.py:557,infra,,,0,0
 admin,jsi18n,/admin/jsi18n/,django.contrib.admin.sites.AdminSite.i18n_javascript,site-packages/django/contrib/admin/sites.py:381,infra,,,0,0
 admin,laboratory_baseunitvalues_add,/admin/laboratory/baseunitvalues/add/,django.contrib.admin.options.ModelAdmin.add_view,site-packages/django/contrib/admin/options.py:1983,infra,,,0,0
@@ -1576,7 +1567,6 @@ laboratory,manage_register_user_qr,/register_user_qr/<int:org_pk>/<int:lab_pk>/m
 laboratory,my_reservations,/<int:org_pk>/my_reservations/<int:lab_pk>,laboratory.views.my_reservations.MyReservationView,src/laboratory/views/my_reservations.py:7,pagina,laboratory/my_reservations_list.html,org_pk|lab_pk,1,1
 laboratory,mylabs,/<int:org_pk>/my_labs/,laboratory.views.laboratory.LaboratoryListView,src/laboratory/views/laboratory.py:168,pagina,laboratory/laboratory_list.html,org_pk,1,1
 laboratory,node_qr_svg,/lab/<int:org_pk>/<int:lab_pk>/rooms/qr/<str:kind>/<int:pk>.svg,laboratory.qr_nodes.node_qr_svg,src/laboratory/qr_nodes.py:119,descarga,,org_pk|lab_pk|kind|pk,0,1
-laboratory,object_reservation,/reserve_object/<int:modelpk>,laboratory.reservation.ShelfObjectReservation,src/laboratory/reservation.py:23,pagina,djreservation/product_form.html,modelpk,0,1
 laboratory,object_view,/lab/<int:org_pk>/<int:lab_pk>/object/list/,laboratory.views.objects.object_view,src/laboratory/views/objects.py:287,pagina,laboratory/object_list.html,org_pk|lab_pk,1,1
 laboratory,objectfeatures_view,/lab/<int:org_pk>/<int:lab_pk>/features/list/,laboratory.views.objectfeature.objectfeatures_view,src/laboratory/views/objectfeature.py:14,pagina,laboratory/objectfeatures_list.html,org_pk|lab_pk,1,1
 laboratory,objectview_create,/lab/<int:org_pk>/<int:lab_pk>/objects/create,laboratory.views.objects.ObjectView.__init__.<locals>.ObjectCreateView,src/laboratory/views/objects.py:59,pagina,laboratory/objectview_form.html,org_pk|lab_pk,0,1

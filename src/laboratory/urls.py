@@ -88,7 +88,6 @@ from laboratory.protocol.views import (
     ProtocolDeleteView,
     ProtocolUpdateView,
 )
-from laboratory.reservation import ShelfObjectReservation
 from laboratory.search import SearchDisposalObject
 from laboratory.views import furniture, reports, shelfs, objectfeature
 from laboratory.views import inform_period
@@ -169,11 +168,6 @@ urlpatterns = [
         "r/api/reservation/",
         ApiReservationCRUD.as_view(),
         name="api_individual_reservation_create",
-    ),
-    path(
-        "reserve_object/<int:modelpk>",
-        ShelfObjectReservation.as_view(),
-        name="object_reservation",
     ),
     path("returnLabId", return_laboratory_of_shelf_id, name="get_lab_id"),
 ]

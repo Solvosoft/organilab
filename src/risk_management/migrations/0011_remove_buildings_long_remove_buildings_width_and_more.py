@@ -3,7 +3,6 @@
 import django.db.models.deletion
 import laboratory.catalog
 import laboratory.models_utils
-import location_field.models.plain
 from django.conf import settings
 from django.db import migrations, models
 
@@ -110,7 +109,7 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "geolocation",
-                    location_field.models.plain.PlainLocationField(
+                    models.CharField(
                         default="9.895804362670006,-84.1552734375", max_length=63
                     ),
                 ),

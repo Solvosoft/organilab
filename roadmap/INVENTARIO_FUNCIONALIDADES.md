@@ -674,7 +674,7 @@ Estados que atraviesa:
 
 | Paso | Actores | Permiso | Transición | Rutas |
 |---|---|---|---|---|
-| **Reservar desde el estante (reserva directa)** | Estudiante, Profesor, Técnico de Laboratorio, Asistente de laboratorio | `laboratory.add_shelfobject` | → ReservedProducts.status=REQUESTED(0) | `laboratory:object_reservation` |
+| **Reservar desde el estante (reserva directa)** | Estudiante, Profesor, Técnico de Laboratorio, Asistente de laboratorio | — | → ReservedProducts.status=REQUESTED(0) | `laboratory:api-shelfobject-reserve` |
 | **Solicitar la reserva desde un procedimiento** | Profesor, Estudiante | `reservations_management.add_reservedproducts` | → Reservations(is_massive=True) con sus ReservedProducts | `academic:generate_reservation` |
 | **Consultar mis reservas** | Estudiante, Profesor, Técnico de Laboratorio, Asistente de laboratorio | `reservations_management.view_reservedproducts` | — | `laboratory:my_reservations` |
 | **Ver la cola de reservas por estado** | Administrador de Laboratorio, Administrativo de centro de trabajo, Asistente de laboratorio, Regente, Solo Lectura | `reservations_management.view_reservations` | — | `reservations_management:reservations_list` |
@@ -689,7 +689,7 @@ Hallazgos:
 - HALLAZGO-RES-1: `ManageReservationView` (views.py:60) no revalida el laboratorio. El filtro `get_lab_ids` solo existe en el listado (views.py:44), así que un gestor puede aprobar una reserva de un laboratorio sobre el que no tiene alcance.
 - HALLAZGO-RES-2: quien entrega y quien recibe la devolución comparten `change_reservedproducts`; quien aprueba y quien cierra comparten `change_reservations`. Los cuatro actores del negocio son dos permisos.
 - HALLAZGO-RES-3: `ACCEPTED == BORROWED == 1` y `CLOSED == SELECTED == 3` (models.py:9-14): comparar `status` sin saber de qué modelo es acierta por accidente.
-- HALLAZGO-RES-4: **la misma acción entra por dos permisos que no tienen nada que ver.** Reservar desde el estante exige `laboratory.add_shelfobject` (`reservation.py:23`) —un permiso de inventario: quien puede reservar es, por construcción, quien puede meter cosas en un estante—, mientras que reservar desde un procedimiento exige `reservations_management.add_reservedproducts` (`academic/views.py:606-609`). Un rol al que se le dé el permiso de reservas seguirá sin poder reservar desde el estante, y uno que solo gestione inventario podrá reservar sin tener ningún permiso de reservaciones.
+- HALLAZGO-RES-4 (resuelto): reservar desde el estante y desde un procedimiento exigen el mismo permiso, `reservations_management.add_reservedproducts` (el primero lo comprueba dentro de la acción `reserve`). La entrada antigua, que exigía `laboratory.add_shelfobject`, se quitó con djreservation.
 - Ver «mis reservas» exige `view_reservedproducts` mientras que ver la cola exige `view_reservations`: son dos permisos distintos para dos vistas del mismo dato, lo que sí separa correctamente al solicitante del gestor.
 
 ### `RES-02` — Iniciar y expirar reservas automáticamente
@@ -901,24 +901,24 @@ Los datos maestros que la etiqueta imprime: la empresa que figura como responsab
 |---|:-:|---|
 | Estudiante | sí | `auth_and_perms/management/roles.py:4` |
 | Depositante de residuos | sí | `auth_and_perms/management/roles.py:33` |
-| Creador de laboratorio | sí | `auth_and_perms/management/roles.py:133` |
-| Administrador de Laboratorio | sí | `auth_and_perms/management/roles.py:187` |
-| Lectura y agregado de sustancias | sí | `auth_and_perms/management/roles.py:405` |
-| Asistente de laboratorio | sí | `auth_and_perms/management/roles.py:495` |
-| Profesor | sí | `auth_and_perms/management/roles.py:659` |
-| Tesista modulo desechos | sí | `auth_and_perms/management/roles.py:713` |
-| Solo Lectura | sí | `auth_and_perms/management/roles.py:771` |
-| Técnico de Laboratorio | sí | `auth_and_perms/management/roles.py:845` |
-| SGA | sí | `auth_and_perms/management/roles.py:1008` |
-| Regente | sí | `auth_and_perms/management/roles.py:1095` |
-| Administrativo superior | sí | `auth_and_perms/management/roles.py:1191` |
-| Administrativo de centro de trabajo | sí | `auth_and_perms/management/roles.py:1730` |
-| Auditor IPER | sí | `auth_and_perms/management/roles.py:1919` |
-| Administrador IPER | sí | `auth_and_perms/management/roles.py:1934` |
-| Administrador ambiental | sí | `auth_and_perms/management/roles.py:1960` |
-| Encargado de registro ambiental | sí | `auth_and_perms/management/roles.py:1994` |
-| Analista ambiental | sí | `auth_and_perms/management/roles.py:2013` |
-| Administración de Organización | sí | `auth_and_perms/management/roles.py:2029` |
+| Creador de laboratorio | sí | `auth_and_perms/management/roles.py:132` |
+| Administrador de Laboratorio | sí | `auth_and_perms/management/roles.py:186` |
+| Lectura y agregado de sustancias | sí | `auth_and_perms/management/roles.py:400` |
+| Asistente de laboratorio | sí | `auth_and_perms/management/roles.py:490` |
+| Profesor | sí | `auth_and_perms/management/roles.py:650` |
+| Tesista modulo desechos | sí | `auth_and_perms/management/roles.py:704` |
+| Solo Lectura | sí | `auth_and_perms/management/roles.py:762` |
+| Técnico de Laboratorio | sí | `auth_and_perms/management/roles.py:836` |
+| SGA | sí | `auth_and_perms/management/roles.py:995` |
+| Regente | sí | `auth_and_perms/management/roles.py:1082` |
+| Administrativo superior | sí | `auth_and_perms/management/roles.py:1178` |
+| Administrativo de centro de trabajo | sí | `auth_and_perms/management/roles.py:1713` |
+| Auditor IPER | sí | `auth_and_perms/management/roles.py:1898` |
+| Administrador IPER | sí | `auth_and_perms/management/roles.py:1913` |
+| Administrador ambiental | sí | `auth_and_perms/management/roles.py:1939` |
+| Encargado de registro ambiental | sí | `auth_and_perms/management/roles.py:1973` |
+| Analista ambiental | sí | `auth_and_perms/management/roles.py:1992` |
+| Administración de Organización | sí | `auth_and_perms/management/roles.py:2008` |
 
 Los pseudo-roles no conceden permisos y se listan aparte:
 

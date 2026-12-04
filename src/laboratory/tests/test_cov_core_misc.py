@@ -8,7 +8,6 @@ from django.db import models as dj_models
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.urls import get_resolver, reverse
 from django.utils import translation
-from djreservation.models import Product, Reservation
 from openpyxl import load_workbook
 
 from laboratory import dataconfig, lab_or_org_request_notifications as notificaciones
@@ -266,19 +265,6 @@ class VistasDeAlcanceWebTest(BaseInventarioTest):
         respuesta = self.client.post(url, {"file": ""})
         self.assertEqual(respuesta.status_code, 200)
         self.assertTrue(respuesta.context["form"].errors)
-
-    def test_reserva_de_shelfobject(self):
-        url = reverse("laboratory:object_reservation", kwargs={"modelpk": 1})
-        sin_reserva = self.client.get(url)
-        self.assertRedirects(sin_reserva, reverse("add_user_reservation"), fetch_redirect_response=False)
-
-        reserva = Reservation.objects.create(user=self.superusuario, reserved_end_date="2030-01-01T00:00Z")
-        self.client.cookies["reservation"] = str(reserva.pk)
-        self.assertEqual(self.client.get(url).status_code, 200)
-        respuesta = self.client.post(url, {"amount": 2, "model_instance": 1, "available_amount": 23})
-        self.assertEqual(respuesta.status_code, 302)
-        producto = Product.objects.get(reservation=reserva)
-        self.assertEqual((producto.amount, producto.object_id), (2, 1))
 
     def test_grafico_de_maximos_mensuales(self):
         ObjectMaximumLimit.objects.create(laboratory=self.lab, object_id=1, quantity=4, measurement_unit_id=63)
