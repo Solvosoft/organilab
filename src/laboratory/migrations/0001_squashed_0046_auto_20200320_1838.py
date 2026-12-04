@@ -5,7 +5,6 @@ from django.conf import settings
 from django.db import migrations, models
 import django.db.models.deletion
 import laboratory.validators
-import location_field.models.plain
 try:
     import mptt.fields as mpttfields
 except:
@@ -258,7 +257,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='laboratory',
             name='geolocation',
-            field=location_field.models.plain.PlainLocationField(default='9.895804362670006,-84.1552734375', max_length=63),
+            field=models.CharField(default='9.895804362670006,-84.1552734375', max_length=63),
         ),
         migrations.AddField(
             model_name='laboratory',
