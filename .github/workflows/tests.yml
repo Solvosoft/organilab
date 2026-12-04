@@ -93,3 +93,57 @@ jobs:
           github_token: ${{ secrets.github_token }}
           branch: ${{ github.ref }}
 
+
+  # Django 6.2 aún no está publicado: se prueba contra el commit de main con el
+  # que se validó organilab, para que un fallo sea de organilab y no de un cambio
+  # posterior de Django. Al publicarse 6.2, cambiar requirements.txt y quitar
+  # este job. django-celery-beat todavía declara Django<6.1, así que pip avisa
+  # del conflicto al instalar Django encima; la suite comprueba que funciona.
+  django62:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: 0rg4n1l4b
+          POSTGRES_USER: organilab_user
+          POSTGRES_DB: organilab
+        options: >-
+          --health-cmd "pg_isready -U organilab_user -d organilab"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    env:
+      DJANGO_MAIN_COMMIT: 5b0c26e7f6165433e212b27939e6e7940e0eb471
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            test_requirements.txt
+      - name: Install dependencies with Django 6.2 (main)
+        run: |
+          pip install -r requirements.txt
+          pip install -r test_requirements.txt
+          pip install "djangorestframework==3.18.3" "django @ git+https://github.com/django/django@${DJANGO_MAIN_COMMIT}"
+          python -c "import django; assert django.VERSION[:2] == (6, 2), django.VERSION; print(django.get_version())"
+      - name: Check
+        working-directory: src
+        env:
+          DJANGO_SETTINGS_MODULE: organilab.test_settings
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+      - name: Test with Django 6.2
+        working-directory: src
+        env:
+          DJANGO_SETTINGS_MODULE: organilab.test_settings
+        # El inventario de rutas describe Django 6.0 (requirements.txt); con 6.2
+        # el admin resuelve view_on_site con otra vista.
+        run: python manage.py test --no-input --exclude-tag=selenium --exclude-tag=url_inventory --parallel

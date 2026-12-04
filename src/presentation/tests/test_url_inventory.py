@@ -6,7 +6,7 @@ enseñó cómo termina eso. Estas pruebas son lo que mantiene el fichero honesto
 """
 
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import TestCase, tag
 
 from presentation.url_inventory import build_inventory, counts_by_category
 
@@ -26,6 +26,9 @@ class UrlInventoryTest(TestCase):
         unknown = [e.full_name for e in self.entries if e.category == "desconocida"]
         self.assertEqual([], unknown, "rutas sin clasificar: %s" % ", ".join(unknown))
 
+    # El inventario describe la versión de Django de requirements.txt; el job de
+    # Django 6.2 del CI lo excluye con esta etiqueta.
+    @tag("url_inventory")
     def test_el_inventario_commiteado_esta_al_dia(self):
         """Los dos ficheros generados deben reflejar el código de hoy.
 
