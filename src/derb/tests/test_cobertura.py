@@ -54,7 +54,7 @@ class DerbViewsBranchesTest(TestCase):
             data=json.dumps({"components": [{"key": "x"}]}), content_type="application/json",
             HTTP_X_REQUESTED_WITH="XMLHttpRequest", HTTP_REFERER="http://testserver" + page,
         )
-        self.assertEqual(json.loads(response.json()), {"result": True})
+        self.assertEqual(response.json(), {"result": True})
         form.refresh_from_db()
         self.assertEqual(form.schema, {"components": [{"key": "x"}]})
 

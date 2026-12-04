@@ -1,6 +1,8 @@
 from django.urls import reverse_lazy
 import os
 import sys
+
+import django
 from celery.schedules import crontab
 from kombu import Exchange, Queue
 from pathlib import Path
@@ -258,14 +260,30 @@ DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "sitio@organilab.org")
 
 # EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "False").lower() == "true"
-EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")  # mail service smtp
-EMAIL_PORT = os.getenv("EMAIL_PORT", "1025")
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", None)  # a real email
-# the password of the real email
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", None)
 SERVER_EMAIL = os.getenv("SERVER_EMAIL", "sitio@organilab.org")
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+# Las variables de entorno son las mismas en las dos formas. Con MAILERS
+# definido, Django no admite los EMAIL_* (que retira en 2028).
+if django.VERSION >= (6, 1):
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": os.getenv("EMAIL_HOST", "localhost"),
+                "port": os.getenv("EMAIL_PORT", "1025"),
+                "username": os.getenv("EMAIL_HOST_USER", None),
+                "password": os.getenv("EMAIL_HOST_PASSWORD", None),
+                "use_tls": os.getenv("EMAIL_USE_TLS", "False").lower() == "true",
+            },
+        },
+    }
+else:
+    EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "False").lower() == "true"
+    EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")  # mail service smtp
+    EMAIL_PORT = os.getenv("EMAIL_PORT", "1025")
+    EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", None)  # a real email
+    # the password of the real email
+    EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", None)
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 
 # Username to reassign audit trail (LogEntry/ObjectLogChange) to when a User is deleted.
 # If unset or the user doesn't exist, deletion proceeds without reassignment (history is lost).

@@ -61,7 +61,7 @@ class EditView(TemplateView):
                 change_message=_("Updated schema of custom form '%(name)s'")
                 % {"name": custom_form.name},
             )
-            return JsonResponse(json.dumps({"result": True}), safe=False)
+            return JsonResponse({"result": True})
         else:
             return HttpResponseBadRequest("Invalid request")
 

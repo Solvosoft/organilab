@@ -8,9 +8,13 @@ from django.utils import translation
 from django.utils.functional import SimpleLazyObject
 
 from auth_and_perms.models import RegistrationUser, ImpostorLog
-from django.utils.deprecation import MiddlewareMixin
 
 from auth_and_perms.utils import get_ip_address
+
+try:
+    from django.middleware import MiddlewareMixin
+except ImportError:  # Django < 6.2
+    from django.utils.deprecation import MiddlewareMixin
 
 
 class ProfileLanguageMiddleware:

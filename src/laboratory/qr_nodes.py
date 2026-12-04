@@ -126,9 +126,11 @@ def node_qr_svg(request, org_pk, lab_pk, kind, pk):
     user_is_allowed_on_organization(request.user, organization)
     laboratory = get_object_or_404(Laboratory, pk=lab_pk)
     organization_can_change_laboratory(laboratory, organization, raise_exec=True)
-    node = get_object_or_404(
-        model.objects.select_related(*related), pk=pk, **{lab_path: lab_pk}
-    )
+    queryset = model.objects.all()
+    if related:
+        # Sin argumentos, select_related() une todas las FK (obsoleto en Django 6.2).
+        queryset = queryset.select_related(*related)
+    node = get_object_or_404(queryset, pk=pk, **{lab_path: lab_pk})
 
     url = request.build_absolute_uri(node_deep_link(org_pk, lab_pk, node))
     qr = get_qr_by_instance(node, org_pk)

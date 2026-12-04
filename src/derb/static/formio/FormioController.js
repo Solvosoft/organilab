@@ -68,7 +68,7 @@ function save_form_schema() {
             "X-CSRFToken": getCookie("csrftoken"),
         },
         success: (success) => {
-            result = JSON.parse(success).result;
+            result = success.result;
             if (result) {
                 Swal.fire({
                     icon: 'success',
