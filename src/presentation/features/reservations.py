@@ -55,12 +55,12 @@ FEATURES = (
                 id="reservar_directo",
                 name="Reservar desde el estante (reserva directa)",
                 actors=SOLICITANTES + ("estudiante",),
-                routes=("laboratory:object_reservation",),
-                # Ojo: reservar exige un permiso de INVENTARIO, no de reservas.
-                # Ver HALLAZGO-RES-4.
-                permissions=("laboratory.add_shelfobject",),
+                routes=("laboratory:api-shelfobject-reserve",),
+                # `reserve` exige add_reservedproducts dentro de la acción
+                # (_check_permission_on_laboratory): la inspección no lo ve.
+                permissions=(),
                 transition="→ ReservedProducts.status=REQUESTED(0)",
-                source="src/laboratory/reservation.py:24 ShelfObjectReservation",
+                source="src/laboratory/api/shelfobject.py:1156 reserve",
             ),
             Step(
                 id="reservar_por_procedimiento",
@@ -154,16 +154,11 @@ FEATURES = (
             "HALLAZGO-RES-3: `ACCEPTED == BORROWED == 1` y `CLOSED == SELECTED == 3` "
             "(models.py:9-14): comparar `status` sin saber de qué modelo es acierta "
             "por accidente.",
-            "HALLAZGO-RES-4: **la misma acción entra por dos permisos que no tienen "
-            "nada que ver.** Reservar desde el estante exige "
-            "`laboratory.add_shelfobject` (`reservation.py:23`) —un permiso de "
-            "inventario: quien puede reservar es, por construcción, quien puede meter "
-            "cosas en un estante—, mientras que reservar desde un procedimiento exige "
-            "`reservations_management.add_reservedproducts` "
-            "(`academic/views.py:606-609`). Un rol al que se le dé el permiso de "
-            "reservas seguirá sin poder reservar desde el estante, y uno que solo "
-            "gestione inventario podrá reservar sin tener ningún permiso de "
-            "reservaciones.",
+            "HALLAZGO-RES-4 (resuelto): reservar desde el estante y desde un "
+            "procedimiento exigen el mismo permiso, "
+            "`reservations_management.add_reservedproducts` (el primero lo comprueba dentro "
+            "de la acción `reserve`). La entrada antigua, que "
+            "exigía `laboratory.add_shelfobject`, se quitó con djreservation.",
             "Ver «mis reservas» exige `view_reservedproducts` mientras que ver la cola "
             "exige `view_reservations`: son dos permisos distintos para dos vistas del "
             "mismo dato, lo que sí separa correctamente al solicitante del gestor.",

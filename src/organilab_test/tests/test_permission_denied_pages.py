@@ -18,7 +18,6 @@ ROUTES = (
     "laboratory:protocol_create",
     "laboratory:protocol_update",
     "laboratory:protocol_delete",
-    "laboratory:object_reservation",
     "laboratory:disposal_substance",
     "laboratory:objectview_create",
     "laboratory:objectview_update",

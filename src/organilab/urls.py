@@ -21,7 +21,6 @@ from django.urls import re_path, path, include, reverse_lazy
 from django.views.decorators.cache import cache_page
 from django.views.generic import RedirectView
 from djgentelella.urls import urlpatterns as urls_djgentelela
-from djreservation import urls as djreservation_urls
 
 from academic.urls import urlpatterns as academic_urls
 from api.urls import urlpatterns as api_urls
@@ -103,7 +102,6 @@ urlpatterns = (
     ]
 )
 
-urlpatterns += djreservation_urls.urlpatterns
 urlpatterns += reservations_management_api_urlpatterns
 urlpatterns += regulation_urlpath
 

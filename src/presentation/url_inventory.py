@@ -49,7 +49,6 @@ INFRA_MODULE_PREFIXES = (
     "django.views.static",
     "mozilla_django_oidc",
     "djgentelella",
-    "djreservation",
     "async_notification",
     "django_celery_beat",
     "django_otp",

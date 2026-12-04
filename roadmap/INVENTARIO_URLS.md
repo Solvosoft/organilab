@@ -10,7 +10,7 @@ el resto se cubre con pruebas de cliente o unitarias.
 
 | Categoría | Rutas |
 |---|---:|
-| `pagina` | 196 |
+| `pagina` | 195 |
 | `parcial` | 4 |
 | `api` | 875 |
 | `autocomplete` | 6 |
@@ -18,14 +18,14 @@ el resto se cubre con pruebas de cliente o unitarias.
 | `json` | 45 |
 | `descarga` | 21 |
 | `accion` | 29 |
-| `infra` | 757 |
-| **total** | **1943** |
+| `infra` | 748 |
+| **total** | **1933** |
 
-Páginas: 196, de las cuales **51 sin ninguna prueba**.
+Páginas: 195, de las cuales **51 sin ninguna prueba**.
 
 ## Rutas por app
 
-Se omiten las categorías `api` e `infra` (1632 rutas de routers DRF y de
+Se omiten las categorías `api` e `infra` (1623 rutas de routers DRF y de
 la administración de Django): están en `inventario_urls.csv`.
 
 ### academic — 9 páginas, 0 sin prueba
@@ -126,7 +126,7 @@ la administración de Django): están en `inventario_urls.csv`.
 | `api-notificationtable-list` | `/tableapi/^notificationtableview/$` | autocomplete | `djgentelella.notification.base.NotificationViewSet` | — | — | — | — |
 | `api-notificationtable-list` | `/tableapi/^notificationtableview\.(?P<format>[a-z0-9]+)/?$` | autocomplete | `djgentelella.notification.base.NotificationViewSet` | — | format | — | — |
 
-### laboratory — 71 páginas, 12 sin prueba
+### laboratory — 70 páginas, 12 sin prueba
 
 | Nombre | Patrón | Categoría | Vista | Plantilla | kwargs | Selenium | Pruebas |
 |---|---|---|---|---|---|:-:|:-:|
@@ -207,7 +207,6 @@ la administración de Django): están en `inventario_urls.csv`.
 | `manage_register_user_qr` | `/register_user_qr/<int:org_pk>/<int:lab_pk>/manage/<int:pk>/` | pagina | `laboratory.views.laboratory.manage_register_qr` | `laboratory/register_user_qr/manage_register_qr.html` | org_pk, lab_pk, pk | sí | sí |
 | `my_reservations` | `/<int:org_pk>/my_reservations/<int:lab_pk>` | pagina | `laboratory.views.my_reservations.MyReservationView` | `laboratory/my_reservations_list.html` | org_pk, lab_pk | sí | sí |
 | `mylabs` | `/<int:org_pk>/my_labs/` | pagina | `laboratory.views.laboratory.LaboratoryListView` | `laboratory/laboratory_list.html` | org_pk | sí | sí |
-| `object_reservation` | `/reserve_object/<int:modelpk>` | pagina | `laboratory.reservation.ShelfObjectReservation` | `djreservation/product_form.html` | modelpk | — | sí |
 | `object_view` | `/lab/<int:org_pk>/<int:lab_pk>/object/list/` | pagina | `laboratory.views.objects.object_view` | `laboratory/object_list.html` | org_pk, lab_pk | sí | sí |
 | `objectfeatures_view` | `/lab/<int:org_pk>/<int:lab_pk>/features/list/` | pagina | `laboratory.views.objectfeature.objectfeatures_view` | `laboratory/objectfeatures_list.html` | org_pk, lab_pk | sí | sí |
 | `objectview_create` | `/lab/<int:org_pk>/<int:lab_pk>/objects/create` | pagina | `laboratory.views.objects.ObjectView.__init__.<locals>.ObjectCreateView` | `laboratory/objectview_form.html` | org_pk, lab_pk | — | sí |

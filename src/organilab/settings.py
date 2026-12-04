@@ -77,7 +77,6 @@ INSTALLED_APPS = [
     "laboratory",
     "authentication",
     "academic",
-    "djreservation",
     "celery",
     "rest_framework",
     "rest_framework.authtoken",
@@ -116,7 +115,6 @@ MIDDLEWARE = [
     "auth_and_perms.middleware.ImpostorMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "djreservation.middleware.ReservationMiddleware",
     "authentication.middleware.ProfileMiddleware",
     "authentication.middleware.HandleErrorMiddleware",
 ]

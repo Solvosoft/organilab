@@ -23,8 +23,7 @@ def _first_party_labels():
     """Las apps cuyo código vive en este repositorio.
 
     El guardián sólo puede exigir migraciones de lo que este repo puede commitear.
-    `djreservation`, por ejemplo, declara `default_auto_field = BigAutoField` en su
-    AppConfig pero sólo publica migraciones hasta la 0007 con ids `AutoField`: Django
+    Si una dependencia declara un modelo que sus migraciones no reflejan, Django
     detecta un cambio pendiente para siempre y la única forma de "arreglarlo" es
     escribir una migración dentro del paquete instalado, que es justo lo que no
     sobrevive a un entorno limpio como el de CI.

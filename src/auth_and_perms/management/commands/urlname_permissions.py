@@ -38,11 +38,6 @@ URLNAME_PERMISSIONS = {
             "permission": "reservations_management.add_reservedproducts",
         },
         {
-            "name": "List my reservations",
-            "category": "Reservations",
-            "permission": "djreservation.add_reservation",
-        },
-        {
             "name": "Change Reserved Products",
             "category": "Reserved Products",
             "permission": "reservations_management.change_reservedproducts",
@@ -324,11 +319,6 @@ URLNAME_PERMISSIONS = {
             "name": "Delete Shelf Object",
             "category": "Shelf Object",
             "permission": "laboratory.delete_shelfobject",
-        },
-        {
-            "name": "List reservations",
-            "category": "Reservations",
-            "permission": "djreservation.add_reservation",
         },
         {
             "name": "View Inform",
@@ -1313,11 +1303,6 @@ URLNAME_PERMISSIONS = {
             "permission": "laboratory.add_objectfeatures",
         },
         {
-            "name": "List my reservations",
-            "category": "Reservations",
-            "permission": "djreservation.add_reservation",
-        },
-        {
             "name": "Change Reserved Products",
             "category": "Reserved Products",
             "permission": "reservations_management.change_reservedproducts",
@@ -1358,11 +1343,6 @@ URLNAME_PERMISSIONS = {
             "name": "View Reservations",
             "category": "Reservations",
             "permission": "reservations_management.view_reservations",
-        },
-        {
-            "name": "List my reservations",
-            "category": "Reservations",
-            "permission": "djreservation.add_reservation",
         },
     ],
     "organizationManager": [
@@ -1658,11 +1638,6 @@ URLNAME_PERMISSIONS = {
             "name": "View Reservations",
             "category": "Reservations",
             "permission": "reservations_management.view_reservations",
-        },
-        {
-            "name": "List my reservations",
-            "category": "Reservations",
-            "permission": "djreservation.add_reservation",
         },
     ],
     "api_individual_reservation_create": [
@@ -2434,11 +2409,6 @@ URLNAME_PERMISSIONS = {
             "name": "View Reserved Products",
             "category": "Reserved Products",
             "permission": "reservations_management.view_reservedproducts",
-        },
-        {
-            "name": "List my reservations",
-            "category": "Reservations",
-            "permission": "djreservation.add_reservation",
         },
     ],
     "increase_stock": [

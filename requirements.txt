@@ -8,7 +8,6 @@ djgentelella[firmador]>=0.8.0
 djangoajax==3.3
 django===6.0
 django-excel==0.0.13
-django-reservation==0.2.10
 # El campo geolocation ya no usa location_field (se migró a GTPointField de
 # djgentelella), pero las migraciones históricas (0001, 0032, 0183, 0201)
 # siguen importando location_field.models.plain y Django las carga todas
